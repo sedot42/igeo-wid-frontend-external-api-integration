@@ -1,6 +1,6 @@
 # IGEO Webentwicklung und Datenvisualisierung: swisstopo-API-Demo
 
-Dieses Projekt ist ein React-Frontend (Vite), das direkt die öffentliche REST-API von [geo.admin.ch](https://docs.geo.admin.ch/) abfragt. Ein eigenes Backend ist nicht nötig: Die API erlaubt Anfragen von jeder Website (CORS-Header `access-control-allow-origin: *`).
+Dieses Projekt ist ein React-Frontend (Vite), das direkt die öffentliche REST-API von [geo.admin.ch](https://docs.geo.admin.ch/) abfragt.
 
 ## Funktionen
 
