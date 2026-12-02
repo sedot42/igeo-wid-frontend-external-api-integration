@@ -124,19 +124,21 @@ function App() {
           {selectedLayer && (
             <>
               <h2>{selectedLayer.fullName || selectedLayer.name}</h2>
-              <code>{selectedLayer.layerBodId}</code>
-
-              <h3>Metadaten</h3>
-              <dl>
-                {Object.entries(selectedLayer.attributes || {}).map(
-                  ([key, value]) => (
-                    <div key={key} className="meta-row">
-                      <dt>{key}</dt>
-                      <dd>{formatValue(value)}</dd>
-                    </div>
-                  ),
-                )}
-              </dl>
+              <p className="abstract">
+                {formatAbstract(selectedLayer.attributes?.abstract)}
+              </p>
+              {selectedLayer.attributes?.downloadUrl && (
+                <p>
+                  Download:{" "}
+                  <a
+                    href={selectedLayer.attributes.downloadUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {selectedLayer.attributes.downloadUrl}
+                  </a>
+                </p>
+              )}
 
               <h3>Attribute</h3>
               {detailsLoading && <p>Attribute werden geladen...</p>}
@@ -171,18 +173,10 @@ function App() {
   );
 }
 
-// Metadaten-Werte sind meist Strings, teils mit <br> oder als URL.
-function formatValue(value) {
-  if (value === null || value === undefined || value === "") return "–";
-  const text = String(value).replace(/<br\s*\/?>/gi, "\n");
-  if (/^https?:\/\//.test(text)) {
-    return (
-      <a href={text} target="_blank" rel="noreferrer">
-        {text}
-      </a>
-    );
-  }
-  return text;
+// Die Beschreibung (abstract) enthält teils <br> als Zeilenumbruch.
+function formatAbstract(value) {
+  if (!value) return "Keine Beschreibung vorhanden.";
+  return String(value).replace(/<br\s*\/?>/gi, "\n");
 }
 
 export default App;

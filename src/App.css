@@ -58,24 +58,7 @@ html {
   font-weight: bold;
 }
 
-.layer-details dl {
-  margin: 0;
-}
-
-.meta-row {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 1rem;
-  padding: 0.25rem 0;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
-}
-
-.meta-row dt {
-  font-weight: bold;
-}
-
-.meta-row dd {
-  margin: 0;
+.abstract {
   white-space: pre-line;
   overflow-wrap: anywhere;
 }

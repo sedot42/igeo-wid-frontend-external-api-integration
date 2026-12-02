@@ -5,7 +5,7 @@ Dieses Projekt ist ein React-Frontend (Vite), das direkt die öffentliche REST-A
 ## Funktionen
 
 - **Alle Layer auflisten:** Beim Start werden alle Layer des Themas `ech` geladen und alphabetisch angezeigt. Ein Suchfeld filtert nach Name oder technischer ID (`layerBodId`).
-- **Metadaten anzeigen:** Ein Klick auf einen Layer zeigt dessen Metadaten (Beschreibung, Datenherr, Massstabsgrenze, Links usw.).
+- **Titel und Beschreibung anzeigen:** Ein Klick auf einen Layer zeigt dessen Titel, Beschreibung (`abstract`) und, falls vorhanden, den Download-Link (`downloadUrl`).
 - **Attribute laden:** Gleichzeitig werden die Attribute des Layers nachgeladen und als Tabelle mit Name, Typ, Alias und möglichen Werten angezeigt.
 
 ## Verwendete API-Endpunkte
